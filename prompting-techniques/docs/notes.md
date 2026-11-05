@@ -22,7 +22,6 @@ Few-shot prompting enforces structured LLM outputs (like JSON or XML) by showing
 
 **Example:**
 
-```md
 You are a data-extraction assistant.
 Given a user feedback string (“Input”), extract these fields:
 - type
@@ -30,13 +29,13 @@ Given a user feedback string (“Input”), extract these fields:
 - description
 Return output strictly in valid JSON with exactly the above listed attributes as JSON keys:
 
-```
-{
-    "type": "bug" | "feature_request" | "feedback", 
-    "serverity": "high" | "medium" | "low", 
-    "summary": "Summary of the user feedback in 1 scentence"
-}
-```
+    ```
+    {
+        "type": "bug" | "feature_request" | "feedback", 
+        "serverity": "high" | "medium" | "low", 
+        "summary": "Summary of the user feedback in 1 scentence"
+    }
+    ```
 
 Example 1: 
 Input: "App crashes on Save button click." 
@@ -49,7 +48,7 @@ Output: {"type": "feedback", "serverity": "low", "summary": "Positive user feedb
 Example 3 
 Input: "I wish there was a dark mode option.." 
 Output: {"type": "feature_request", "serverity": "medium", "summary": "New feature request to have Dark mode in UI."}
-```
+
 
 **Best Practices:**
 
