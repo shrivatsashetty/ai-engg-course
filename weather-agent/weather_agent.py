@@ -1,6 +1,8 @@
 from dotenv import load_dotenv
 from openai import OpenAI
 import requests
+from pydantic import BaseModel, Field
+from typing import Optional
 import json
 import os
 
@@ -82,6 +84,15 @@ PLAN: { "step": "PLAN", "content": "Great, I got the weather info about Delhi, t
 OUTPUT: { "step": "OUTPUT", "content": "The cuurent weather in Delhi is 20°C with Hazy sky." }
 """
 
+# Create a custom output format using Pydantic
+# This enforces that the AI will respond in the specified format
+class MyOutputFormat(BaseModel):
+    step: str = Field(None, description="The ID of the step. Example: PLAN, OUTPUT, TOOL, etc")
+    content: Optional[str] = Field(None, description="The optional string content for the step")
+    tool: Optional[str] = Field(None, description="The ID of the tool to call.")
+    input: Optional[str] = Field(None, description="The input parameter to the tool call function")
+    
+
 USER_REQUEST = \
 """
 What's the weather in Mangalore right now ?
@@ -103,6 +114,8 @@ conversation_history = [
 ]
 
 while True:
+    print("#################### WEATHER AGENT #######################")
+    print("Type your Query or type 'Exit'/'Bye' to stop conversation ")
     user_request = input("Your Query Here 👉: ")
 
     if user_request == 0 or user_request == "Exit" or user_request == "Bye":
@@ -112,9 +125,9 @@ while True:
 
     while True:
         
-        chat_response = client.chat.completions.create(
+        chat_response = client.chat.completions.parse(
             model = "gpt-4o",
-            response_format = { "type": "json_object" },
+            response_format = MyOutputFormat,
             messages = conversation_history
         )
 
