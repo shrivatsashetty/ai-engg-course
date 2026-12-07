@@ -9,6 +9,20 @@ Ollama is a free, open-source platform that lets you download and run large lang
 
 ## Intalling Ollama using Docker
 
+**Update Docker**
+
+1. Update Docker Engine
+
+    ```sh
+    sudo pacman -Syu docker
+    ```
+
+2. Update Docker Desktop
+
+    ```sh
+    yay -S docker-desktop
+    ```
+
 **CPU Only Setup:**
 
 1. Running the container. This will also automatically pull the image from Docker Hub if not exists.
