@@ -38,9 +38,22 @@ We will set up Qdrant Vector database locally in our system using docker for thi
 2. Install Langchain and langchain document loader for PDF:
 
     ```sh
-    # -U is the short form of --upgrade. It tells pip to upgrade the named packages to the latest available version if they're already installed.
+    # for loading the pdf document file as a langchain document
     pip install -U langchain-community pypdf
 
-    # update the requirements file
+    # for splitting the documents to chunks
+    pip install -U langchain-text-splitters
+
+    # OpenAI embedding model
+    pip install -U langchain-openai
+
+    # Quadrant DB Connector
+    pip install -U langchain-qdrant
+
+    # Update the requirements file
     pip freeze > requirements.txt
     ```
+
+    > [!NOTE]
+    > The option `-U` used in the above commands is the short form of `--upgrade`. 
+    > It tells `pip` to upgrade the named packages to the latest available version if they're already installed.
